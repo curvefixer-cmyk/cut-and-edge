@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Edge Snap & Cut | Premium Men's Hair Saloon</title>
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fefaf5;
+      color: #1e1a17;
+      scroll-behavior: smooth;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 28px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: 48px;
+      transition: all 0.25s ease;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: #1e1a17;
+      color: white;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .btn-primary:hover {
+      background: #b87c4f;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+    }
+
+    .btn-outline {
+      border: 2px solid #1e1a17;
+      background: transparent;
+      color: #1e1a17;
+    }
+
+    .btn-outline:hover {
+      background: #1e1a17;
+      color: white;
+    }
+
+    /* Floating WhatsApp - clean style */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background-color: #25D366;
+      color: white;
+      border-radius: 60px;
+      padding: 14px 26px;
+      font-weight: 700;
+      box-shadow: 0 8px 22px rgba(37, 211, 102, 0.4);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+
+    .whatsapp-float:hover {
+      background-color: #1baa55;
+      transform: scale(1.02);
+    }
+
+    /* Navbar + Logo */
+    .navbar {
+      padding: 18px 0;
+      background: white;
+      border-bottom: 1px solid #f0e5da;
+      position: sticky;
+      top: 0;
+      z-index: 99;
+      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.96);
+    }
+
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-icon {
+      background: #1e1a17;
+      width: 44px;
+      height: 44px;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      color: #f5c99b;
+    }
+
+    .brand-name {
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+
+    .brand-name span {
+      color: #b87c4f;
+      font-weight: 700;
+    }
+
+    .brand-name small {
+      font-size: 0.7rem;
+      font-weight: 400;
+      display: block;
+      color: #6b5b4e;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #2f2a26;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #b87c4f;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 70px 0 90px;
+      background: linear-gradient(105deg, #fdf6ed 0%, #f3ebe2 100%);
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .hero-content h1 {
+      font-size: 3.4rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .hero-content p {
+      font-size: 1.15rem;
+      color: #4a3b33;
+      margin-bottom: 32px;
+      max-width: 520px;
+    }
+
+    .hero-img {
+      flex: 1;
+      border-radius: 32px;
+      min-height: 380px;
+      background-image: url('https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=800&h=500&fit=crop');
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 20px 30px -10px rgba(0,0,0,0.15);
+    }
+
+    /* Services - Cards are clickable links */
+    .services {
+      padding: 80px 0;
+      background: white;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: #6b5b4e;
+      max-width: 660px;
+      margin: 0 auto 48px auto;
+    }
+
+    .service-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 36px;
+    }
+
+    /* Make entire card a clickable link */
+    .service-card-link {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: 0.25s ease;
+    }
+
+    .service-card {
+      background: #fffcf8;
+      border-radius: 32px;
+      overflow: hidden;
+      transition: 0.25s ease;
+      border: 1px solid #f0e2d6;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      height: 100%;
+    }
+
+    .service-card-link:hover .service-card {
+      transform: translateY(-8px);
+      border-color: #dbbc9b;
+      box-shadow: 0 20px 28px -12px rgba(0,0,0,0.12);
+    }
+
+    .card-img {
+      height: 220px;
+      background-size: cover;
+      background-position: center;
+      background-color: #e7d9cb;
+    }
+
+    .card-content {
+      padding: 22px 22px 26px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-name {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #1e1a17;
+    }
+
+    .price-tag {
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: #b87c4f;
+      margin: 12px 0 8px;
+    }
+
+    .service-desc {
+      color: #4f423a;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    /* about */
+    .about {
+      background: #f9f3eb;
+      padding: 80px 0;
+    }
+
+    .about-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-text h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      margin-bottom: 18px;
+      color: #3f332b;
+    }
+
+    .about-img-modern {
+      flex: 1;
+      border-radius: 28px;
+      min-height: 320px;
+      background-image: url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=700&h=400&fit=crop');
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* gallery */
+    .gallery {
+      padding: 80px 0;
+      background: white;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+      margin-top: 36px;
+    }
+
+    .gal-item {
+      height: 250px;
+      border-radius: 28px;
+      background-size: cover;
+      background-position: center;
+      transition: 0.2s;
+      filter: saturate(0.98);
+    }
+
+    .gal-item:hover {
+      transform: scale(1.02);
+      filter: saturate(1.05);
+    }
+
+    .contact-cta {
+      background: #1e1a17;
+      color: #f5ede5;
+      padding: 70px 0;
+      text-align: center;
+    }
+
+    .contact-cta .btn-primary {
+      background: #25D366;
+      color: #1e1a17;
+    }
+
+    .contact-cta .btn-primary:hover {
+      background: #1baa55;
+      color: white;
+    }
+
+    footer {
+      background: #0e0c0a;
+      color: #b1a59b;
+      padding: 32px 0;
+      text-align: center;
+    }
+
+    @media (max-width: 750px) {
+      .hero-content h1 { font-size: 2.4rem; }
+      .brand-name { font-size: 1.3rem; }
+      .whatsapp-float { padding: 10px 18px; bottom: 18px; right: 18px; }
+      .hero-img { min-height: 240px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- FIXED WHATSAPP BUTTON (clean, no number visible) -->
+<a href="https://wa.me/923438422634?text=Hello%20Edge%20Snap%20%26%20Cut!%20I%20would%20like%20to%20book%20an%20appointment%20or%20ask%20about%20services." 
+   class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+  <i class="fab fa-whatsapp" style="font-size: 26px;"></i> 
+  <span>Book Now on WhatsApp</span>
+</a>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+  <div class="container nav-flex">
+    <div class="logo-area">
+      <div class="logo-icon"><i class="fas fa-cut"></i></div>
+      <div class="brand-name">
+        EDGE SNAP & CUT <span>|</span> <small>Men's Hair Saloon</small>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#cuts">Signature Cuts</a>
+      <a href="#about">The Lounge</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section id="home" class="hero">
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <h1>Sharp edges. Clean fades. Premium style.</h1>
+      <p>Edge Snap & Cut — where modern gentlemen experience razor-sharp precision, hot towel rituals, and effortless confidence.</p>
+      <div class="hero-buttons" style="display: flex; gap: 16px; flex-wrap: wrap;">
+        <a href="#cuts" class="btn btn-primary"><i class="fas fa-scissors"></i> Explore Services</a>
+        <a href="https://wa.me/923438422634?text=I'd%20like%20to%20book%20a%20VIP%20haircut%20slot%20today" target="_blank" class="btn btn-outline"><i class="fab fa-whatsapp"></i> WhatsApp Quick Order</a>
+      </div>
+    </div>
+    <div class="hero-img" title="Edge Snap & Cut premium interior"></div>
+  </div>
+</section>
+
+<!-- SIGNATURE CUTS - Entire Card Clickable Opens WhatsApp with Pre-filled Message -->
+<!-- All images are extracted from user's provided code (Unsplash professional barber photos) -->
+<section id="cuts" class="services">
+  <div class="container">
+    <h2 class="section-title">✂️ Signature Cuts & Shaves</h2>
+    <div class="section-sub">Click on any service card — automatically opens WhatsApp with your selected service details. Instant booking.</div>
+    <div class="service-card-grid">
+      
+      <!-- CUT 1: Executive Fade - Image from user code (fade) -->
+      <a href="https://wa.me/923438422634?text=I%20want%20to%20book%20*Executive%20Fade*%20(PKR%201800)%20at%20Edge%20Snap%20%26%20Cut%20✂️%20Please%20confirm%20my%20slot." target="_blank" rel="noopener noreferrer" class="service-card-link">
+        <div class="service-card">
+          <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=500&h=350&fit=crop');"></div>
+          <div class="card-content">
+            <h3 class="service-name">Executive Fade</h3>
+            <div class="price-tag">PKR 1,800</div>
+            <p class="service-desc">Precision skin fade + textured top, finished with hot towel and shaping. Modern & clean.</p>
+          </div>
+        </div>
+      </a>
+      
+      <!-- CUT 2: Royal Hot Towel Shave - Image from user code (shave) -->
+      <a href="https://wa.me/923438422634?text=I%20want%20to%20experience%20*Royal%20Hot%20Towel%20Shave*%20(PKR%201500)%20⚡%20Please%20book%20me%20at%20Edge%20Snap%20%26%20Cut." target="_blank" rel="noopener noreferrer" class="service-card-link">
+        <div class="service-card">
+          <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=500&h=350&fit=crop');"></div>
+          <div class="card-content">
+            <h3 class="service-name">Royal Hot Towel Shave</h3>
+            <div class="price-tag">PKR 1,500</div>
+            <p class="service-desc">Classic straight razor shave, steaming towels, premium pre-shave oil & after-shave balm.</p>
+          </div>
+        </div>
+      </a>
+      
+      <!-- CUT 3: Beard Sculpt + Lineup - Image from user code (beard) -->
+      <a href="https://wa.me/923438422634?text=I%20want%20*Master%20Beard%20Sculpt*%20(PKR%201200)%20+%20lineup%20at%20Edge%20Snap%20%26%20Cut%20saloon.%20When%20can%20I%20come%3F" target="_blank" rel="noopener noreferrer" class="service-card-link">
+        <div class="service-card">
+          <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=500&h=350&fit=crop');"></div>
+          <div class="card-content">
+            <h3 class="service-name">Master Beard Sculpt</h3>
+            <div class="price-tag">PKR 1,200</div>
+            <p class="service-desc">Shape, steam, precise line-up, beard oil massage, and hot towel finish.</p>
+          </div>
+        </div>
+      </a>
+      
+      <!-- CUT 4: Complete Hair & Beard Duo - Image from user code (duo) -->
+      <a href="https://wa.me/923438422634?text=I'd%20like%20*The%20Gentleman%20Duo*%20(haircut%20+%20shave/beard)%20PKR%202500%20at%20Edge%20Snap%20%26%20Cut%20saloon.%20Please%20reserve%20a%20chair." target="_blank" rel="noopener noreferrer" class="service-card-link">
+        <div class="service-card">
+          <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=500&h=350&fit=crop');"></div>
+          <div class="card-content">
+            <h3 class="service-name">The Gentleman Duo</h3>
+            <div class="price-tag">PKR 2,500</div>
+            <p class="service-desc">Executive haircut + Royal Shave OR Beard Sculpt (combo includes steam & style).</p>
+          </div>
+        </div>
+      </a>
+      
+      <!-- CUT 5: Kids & Teens Cut - Image from user code (kids) -->
+      <a href="https://wa.me/923438422634?text=I%20want%20to%20book%20*NextGen%20Style%20cut*%20(PKR%201200)%20for%20my%20son%20at%20Edge%20Snap%20%26%20Cut." target="_blank" rel="noopener noreferrer" class="service-card-link">
+        <div class="service-card">
+          <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1595475884562-073c30d45670?w=500&h=350&fit=crop');"></div>
+          <div class="card-content">
+            <h3 class="service-name">NextGen Style</h3>
+            <div class="price-tag">PKR 1,200</div>
+            <p class="service-desc">Modern styles for young men – scissor or clipper cut with cool finish.</p>
+          </div>
+        </div>
+      </a>
+      
+      <!-- CUT 6: VIP Hair + Head Spa - Image from user code (spa) -->
+      <a href="https://wa.me/923438422634?text=I%20would%20love%20*Edge%20Signature%20Spa*%20(PKR%202200)%20(haircut%20+%20scalp%20massage)%20at%20Edge%20Snap%20%26%20Cut%20saloon.%20Kindly%20book%20me." target="_blank" rel="noopener noreferrer" class="service-card-link">
+        <div class="service-card">
+          <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?w=500&h=350&fit=crop');"></div>
+          <div class="card-content">
+            <h3 class="service-name">Edge Signature Spa</h3>
+            <div class="price-tag">PKR 2,200</div>
+            <p class="service-desc">Haircut + deep cleanse, scalp massage, hot towel & styling — ultimate refresh.</p>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT THE LOUNGE -->
+<section id="about" class="about">
+  <div class="container about-grid">
+    <div class="about-text">
+      <h2><i class="fas fa-chair"></i> The Edge Experience</h2>
+      <p>Edge Snap & Cut isn't just a barbershop — it's a sanctuary for the modern man. From the moment you step in, enjoy premium beverages, vintage barber chairs, and master barbers trained in international techniques.</p>
+      <p>We take pride in every detail: premium German razors, organic beard oils, and sanitation protocols. Whether you need a sharp executive cut or a classic wet shave, our team delivers consistency and artistry.</p>
+      <p><strong>📍 Located near you — open 10AM to 9PM (Tue-Sun). Walk-ins welcome, but WhatsApp booking guarantees priority.</strong></p>
+      <a href="https://wa.me/923438422634?text=Hello%2C%20I%27d%20like%20to%20know%20more%20about%20membership%20or%20appointments." target="_blank" class="btn btn-primary" style="margin-top: 16px;"><i class="fab fa-whatsapp"></i> Ask concierge on WhatsApp</a>
+    </div>
+    <div class="about-img-modern" title="Hot towel shave experience"></div>
+  </div>
+</section>
+
+<!-- GALLERY with exact images from user code (g1, g2, g3, g4) -->
+<section id="gallery" class="gallery">
+  <div class="container">
+    <h2 class="section-title">📸 Inside Edge Snap & Cut</h2>
+    <div class="section-sub">Precision. Style. The perfect atmosphere.</div>
+    <div class="gallery-grid">
+      <div class="gal-item" style="background-image: url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&h=450&fit=crop');"></div>
+      <div class="gal-item" style="background-image: url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&h=450&fit=crop');"></div>
+      <div class="gal-item" style="background-image: url('https://images.unsplash.com/photo-1593702275687-f7a7b6cfbcd4?w=600&h=450&fit=crop');"></div>
+      <div class="gal-item" style="background-image: url('https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&h=450&fit=crop');"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / FINAL WHATSAPP -->
+<section id="contact" class="contact-cta">
+  <div class="container">
+    <h2><i class="fab fa-whatsapp"></i> Ready for your next sharp look?</h2>
+    <p>Message us directly, or click any service card above for instant booking with pre-filled details.</p>
+    <a href="https://wa.me/923438422634?text=Hi%20Edge%20Snap%20%26%20Cut!%20I%20want%20to%20reserve%20a%20slot%20for%20a%20haircut%20/%20shave.%20Please%20share%20available%20timings." target="_blank" class="btn btn-primary" style="background: #25D366; color:#1e1a17; font-weight: 800; padding: 14px 38px; font-size: 1.1rem;"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a>
+    <p style="margin-top: 28px; font-size: 0.9rem;">📍 123 Main Boulevard, near you | Walk-ins welcome, but pre-booking recommended.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2025 Edge Snap & Cut Men's Hair Saloon — Where sharp edges meet classic refinement. | WhatsApp Business</p>
+    <p style="margin-top: 6px;"><i class="fas fa-cut"></i> Precision grooming • Hot towel shave • Beard artistry • Fade masters</p>
+  </div>
+</footer>
+</body>
+</html>
